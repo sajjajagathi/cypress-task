@@ -1,0 +1,399 @@
+Test Case ID,Test Title,Precondition,Steps to Execute,Test Data,Expected Result,Test Result
+PD_TC_001,Verify Personal Details page loads successfully,User logged into QA environment (https://gatehouse-qa.dynamatix.com/),"1. Navigate to Application ID 00181412
+2. Click on Affordability tab
+3. Expand ""Ramya Kancharla"" applicant
+4. Click ""Personal Details"" link","Application ID: 00181412
+Applicant: Ramya Kancharla","- Page title ""Personal Details (Ramya Kancharla)"" is visible
+- ""Save"" button is visible on the page
+- All form sections are accessible",
+PD_TC_002,Verify Save button is present and visible,On Personal Details page,"1. Locate the Save button on the page
+2. Verify button is visible and clickable",N/A,"- Save button exists
+- Save button is visible
+- Save button is enabled",
+PD_TC_003,Validate Title dropdown - Required field indicator,On Personal Details page,"1. Locate ""Title"" field
+2. Check for required indicator (red asterisk)
+3. Verify field has aria-required=""true"" attribute",N/A,"- Title field has red asterisk (*) indicating required
+- Field has aria-required=""true"" attribute
+- Field is marked as mandatory",
+PD_TC_004,Validate Title dropdown - Open dropdown and verify options,Title field is visible,"1. Click on Title dropdown trigger button
+2. Wait for dropdown panel to open
+3. Verify dropdown options list is displayed",N/A,"- Dropdown panel opens successfully
+- Dropdown items list is visible
+- ""Miss"" option is present in the list",
+PD_TC_005,"Validate Title dropdown - Select """"Miss"""" option (POSITIVE)",Title dropdown is open,"1. Click on ""Miss"" option from the dropdown list
+2. Verify selection is applied","Option: """"Miss""""","- ""Miss"" is selected
+- Selected value ""Miss"" is displayed in the Title field
+- Dropdown closes after selection",
+PD_TC_006,Validate Title dropdown - Verify other options exist (NEGATIVE),Title dropdown is open,"1. Check dropdown list for other title options (Mr, Mrs, Ms, Dr, etc.)
+2. Verify multiple options are available",N/A,"- Multiple title options are available in dropdown
+- Options are selectable",
+PD_TC_007,Validate Title dropdown - Empty selection (NEGATIVE),Title field is empty,"1. Leave Title field empty
+2. Try to save the form
+3. Verify validation error appears",N/A,"- Validation error message appears: ""This field is required""
+- Form cannot be saved without Title selection",
+PD_TC_008,Validate First and Middle Name(s) - Field exists,On Personal Details page,"1. Locate ""First and Middle Name(s)"" field
+2. Verify field is present on the page",N/A,"- Field exists and is accessible
+- Field can accept text input",
+PD_TC_009,Validate First and Middle Name(s) - Maximum length validation (NEGATIVE),Field is empty,"1. Enter 50 characters of letter ""A"" in the field
+2. Move focus away from the field (blur event)
+3. Wait for validation to trigger","Test Data: ""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"" (50 characters)","- Error message appears: ""You have exceeded the maximum length of characters.""
+- Error message is displayed in red text
+- Field shows validation error",
+PD_TC_010,Validate First and Middle Name(s) - Valid input (POSITIVE),After PD_TC_009,"1. Clear the field
+2. Enter valid name ""Ramya""
+3. Verify value is accepted","Test Data: """"Ramya""""","- Value ""Ramya"" is accepted
+- No validation error is displayed
+- Field displays ""Ramya"" as the value
+- Error message from previous test disappears",
+PD_TC_011,Validate First and Middle Name(s) - Special characters (NEGATIVE),Field is empty,"1. Enter special characters: ""Ramya@#$%""
+2. Verify if special characters are accepted or rejected","Test Data: """"Ramya@#$%""""","- System either accepts or rejects based on business rules
+- Appropriate validation message is shown if rejected",
+PD_TC_012,Validate First and Middle Name(s) - Numbers only (NEGATIVE),Field is empty,"1. Enter only numbers: ""12345""
+2. Verify validation","Test Data: """"12345""""",#NAME?,
+PD_TC_013,Validate First and Middle Name(s) - Empty field (NEGATIVE),Field is empty,"1. Leave field empty
+2. Try to save form
+3. Verify if field is required",N/A,"- If required: Error message appears
+- If optional: No error message",
+PD_TC_014,Validate Last Name - Field exists,On Personal Details page,"1. Locate ""Last Name"" field
+2. Verify field is present",N/A,#NAME?,
+PD_TC_015,Validate Last Name - Required field validation (NEGATIVE),Field has existing value,"1. Clear the Last Name field
+2. Move focus away from field (blur)
+3. Wait for validation to trigger",N/A,"- Error message appears: ""This field is required.""
+- Error message is displayed in red text below the field
+- Field is marked as required",
+PD_TC_016,Validate Last Name - Valid input (POSITIVE),After PD_TC_015,"1. Enter ""kancharla"" in the Last Name field
+2. Verify value is accepted","Test Data: """"kancharla""""","- Value ""kancharla"" is accepted and displayed
+- Error message disappears
+- No validation errors shown",
+PD_TC_017,Validate Last Name - Maximum length (NEGATIVE),Field is empty,"1. Enter text exceeding maximum allowed length (e.g., 100 characters)
+2. Verify validation",Test Data: Long string exceeding max length,#NAME?,
+PD_TC_018,Validate Last Name - Special characters (NEGATIVE),Field is empty,"1. Enter special characters: ""Kancharla@#$""
+2. Verify validation","Test Data: """"Kancharla@#$""""",#NAME?,
+PD_TC_019,Validate Alias/Maiden name - Field exists (Optional),On Personal Details page,"1. Locate ""Alias/Maiden name (if applicable)"" field
+2. Verify field is present",N/A,"- Field exists
+- Field is marked as optional (no red asterisk)",
+PD_TC_020,Validate Alias/Maiden name - Valid input (POSITIVE),Field is empty,"1. Enter ""chowdary"" in the field
+2. Verify value is saved","Test Data: """"chowdary""""","- Value ""chowdary"" is accepted
+- No validation errors
+- Value is displayed in the field",
+PD_TC_021,Validate Alias/Maiden name - Empty field (POSITIVE - Optional),Field is empty,"1. Leave field empty
+2. Verify no error appears",N/A,"- No validation error appears (field is optional)
+- Form can be saved without value",
+PD_TC_022,Validate Gender dropdown - Required indicator,On Personal Details page,"1. Locate ""Gender"" field
+2. Check for required asterisk",N/A,- Gender field has red asterisk (*) indicating required,
+PD_TC_023,Validate Gender dropdown - Open dropdown,Gender field is visible,"1. Click on Gender dropdown trigger
+2. Wait for dropdown to open",N/A,"- Dropdown panel opens
+- Options list is visible",
+PD_TC_024,"Validate Gender dropdown - Select """"Female"""" (POSITIVE)",Gender dropdown is open,"1. Select ""Female"" from dropdown options
+2. Verify selection","Test Data: """"Female""""","- ""Female"" is selected
+- Selected value ""Female"" is displayed in the field
+- Dropdown closes",
+PD_TC_025,Validate Gender dropdown - Verify other options exist,Gender dropdown is open,"1. Check for other gender options (Male, Other, Prefer not to say, etc.)",N/A,"- Multiple gender options are available
+- All options are selectable",
+PD_TC_026,Validate Gender dropdown - Empty selection (NEGATIVE),Gender field is empty,"1. Leave Gender field empty
+2. Try to save form",N/A,"- Validation error appears: """"This field is required""""",
+PD_TC_027,Validate Date of Birth - Required field indicator,On Personal Details page,"1. Locate ""Date of Birth"" field
+2. Verify required indicator
+3. Check aria-required attribute",N/A,"- Field has red asterisk (*)
+- Field has aria-required=""true"" attribute",
+PD_TC_028,Validate Date of Birth - Valid date input (POSITIVE),Field is empty,"1. Enter date ""25/10/2025"" in DD/MM/YYYY format
+2. Verify date is accepted","Test Data: """"25/10/2025""""","- Date ""25/10/2025"" is accepted
+- Value is displayed correctly in the field
+- No validation errors",
+PD_TC_029,Validate Date of Birth - Calendar popup opens,Date field has value,"1. Click on calendar icon button (p-datepicker-trigger)
+2. Verify calendar popup appears",N/A,"- Calendar popup opens
+- Calendar panel is visible
+- Calendar shows date picker interface",
+PD_TC_030,Validate Date of Birth - Invalid date format (NEGATIVE),Field is empty,"1. Enter invalid date format: ""25-10-2025"" or ""2025/10/25""
+2. Verify validation","Test Data: ""25-10-2025"" or ""2025/10/25""",#NAME?,
+PD_TC_031,Validate Date of Birth - Future date (NEGATIVE),Field is empty,"1. Enter future date beyond reasonable limit (e.g., 01/01/2100)
+2. Verify validation","Test Data: """"01/01/2100""""",#NAME?,
+PD_TC_032,Validate Date of Birth - Empty field (NEGATIVE),Field is empty,"1. Leave Date of Birth empty
+2. Try to save form",N/A,"- Validation error appears: """"This field is required""""",
+PD_TC_033,Validate Marital Status dropdown - Open and select,On Personal Details page,"1. Open Marital Status dropdown
+2. Select ""Single"" option","Test Data: """"Single""""","- Dropdown opens
+- ""Single"" option is available
+- ""Single"" is selected and displayed",
+PD_TC_034,Validate Marital Status dropdown - Verify other options,Marital Status dropdown is open,"1. Check for other marital status options (Married, Divorced, Widowed, etc.)",N/A,"- Multiple options are available
+- All options are selectable",
+PD_TC_035,"Validate Nationality dropdown - Select """"India""""",On Personal Details page,"1. Open Nationality dropdown
+2. Select ""India""","Test Data: """"India""""","- ""India"" is selected
+- Selected value is displayed in the field",
+PD_TC_036,Validate Nationality dropdown - Verify country list,Nationality dropdown is open,"1. Verify dropdown contains list of countries
+2. Check if search/filter functionality works",N/A,"- Multiple countries are available in the list
+- Search/filter works if implemented",
+PD_TC_037,"Validate Tax Payer dropdown - Select """"Not a UK Taxpayer""""",On Personal Details page,"1. Open Tax Payer dropdown
+2. Select ""Not a UK Taxpayer""","Test Data: """"Not a UK Taxpayer""""","- ""Not a UK Taxpayer"" is selected
+- Value is displayed correctly",
+PD_TC_038,Validate Tax Payer dropdown - Verify other options,Tax Payer dropdown is open,"1. Check for other tax payer options (UK Taxpayer, etc.)",N/A,#NAME?,
+PD_TC_039,"Validate Country of Tax Residence - Select """"India""""",On Personal Details page,"1. Open ""Country of Tax Residence for the Applicant"" dropdown
+2. Select ""India""","Test Data: """"India""""","- ""India"" is selected
+- Selected value is displayed",
+PD_TC_040,Validate Email address - Required field indicator,On Personal Details page,"1. Locate ""Email address"" field
+2. Verify required attribute",N/A,"- Field has required attribute
+- Field is marked as mandatory",
+PD_TC_041,Validate Email address - Valid email (POSITIVE),Field is empty,"1. Enter valid email: ""ramyakancharla@gmail.com""
+2. Verify email is accepted","Test Data: """"ramyakancharla@gmail.com""""","- Email is accepted
+- Value is displayed correctly
+- No validation errors",
+PD_TC_042,Validate Email address - Invalid email format (NEGATIVE),Field is empty,"1. Enter invalid email: ""ramyakancharla"" (without @domain)
+2. Verify validation","Test Data: """"ramyakancharla""""","- Validation error appears: ""Please enter a valid email address"" or similar",
+PD_TC_043,Validate Email address - Invalid email format - No @ symbol (NEGATIVE),Field is empty,"1. Enter: ""ramyagmail.com""
+2. Verify validation","Test Data: """"ramyagmail.com""""",#NAME?,
+PD_TC_044,Validate Email address - Invalid email format - No domain (NEGATIVE),Field is empty,"1. Enter: ""ramya@""
+2. Verify validation","Test Data: """"ramya@ """"",#NAME?,
+PD_TC_045,Validate Email address - Empty field (NEGATIVE),Field is empty,"1. Leave Email field empty
+2. Try to save form",N/A,"- Validation error appears: """"This field is required""""",
+PD_TC_046,Validate Home Phone Number - Country selector opens,On Personal Details page,"1. Locate ""Home Phone Number"" field
+2. Click on country flag/selector",N/A,"- Country dropdown opens
+- Country list is displayed",
+PD_TC_047,Validate Home Phone Number - Select India country,Country dropdown is open,"1. Search for ""India"" in country search box
+2. Select ""India"" from filtered results","Country: """"India""""","- India is selected
+- Country code changes to +91
+- Flag icon changes to India flag",
+PD_TC_048,Validate Home Phone Number - Valid Indian number (POSITIVE),India is selected,"1. Enter phone number: ""9392629605""
+2. Verify number is accepted","Phone Number: """"9392629605""""","- Number ""9392629605"" is accepted
+- Full number with country code (+91 9392629605) is displayed
+- No validation errors",
+PD_TC_049,Validate Home Phone Number - Invalid number format (NEGATIVE),India is selected,"1. Enter invalid number: ""123"" (too short)
+2. Verify validation","Test Data: """"123""""","- Validation error appears: ""Please enter a valid International Phone Number""",
+PD_TC_050,Validate Home Phone Number - Empty field (NEGATIVE),Field is empty,"1. Leave Home Phone Number empty
+2. Verify if required",N/A,#NAME?,
+PD_TC_051,Validate Mobile Phone Number - Country selector opens,On Personal Details page,"1. Locate ""Mobile Phone Number"" field
+2. Click on country flag/selector",N/A,"- Country dropdown opens
+- Country list is displayed",
+PD_TC_052,Validate Mobile Phone Number - Select United Kingdom country,Country dropdown is open,"1. Search for ""United Kingdom"" in the country search box (if available)\n2. Select ""United Kingdom"" from the list","Country: ""United Kingdom""",- United Kingdom is selected\n- Country code changes to +44\n- UK flag icon is shown for the field,
+PD_TC_053,Validate Mobile Phone Number - Valid UK number (POSITIVE),United Kingdom is selected,"1. Enter phone number: ""07123456789"" in the Mobile Phone Number field\n2. Verify the number is accepted","Phone Number: ""07123456789""","- Number is accepted\n- Full number (with +44 code and formatting) is displayed\n- No validation errors such as ""Please enter a valid International Phone Number""",
+PD_TC_054,Validate Mobile Phone Number - Invalid number (NEGATIVE),United Kingdom is selected,"1. Enter invalid number: ""12345"" in the Mobile Phone Number field\n2. Move focus away\n3. Verify validation message","Test Data: ""12345""","- Validation error appears: ""Please enter a valid International Phone Number""\n- Field is highlighted as invalid",
+PD_TC_055,Validate Relationship to other applicant - Required validation (NEGATIVE),Field has value,"1. Clear the ""Relationship to other applicant"" field
+2. Move focus away (blur)
+3. Wait for validation",N/A,"- Error message appears: ""This field is required.""
+- Error is displayed in red text",
+PD_TC_056,Validate Relationship to other applicant - Valid input (POSITIVE),After PD_TC_055,"1. Enter ""relative"" in the field
+2. Verify value is accepted","Test Data: """"relative""""","- Value ""relative"" is accepted
+- Error message disappears
+- No validation errors",
+PD_TC_057,"Validate Country of residence - Select """"India""""",On Personal Details page,"1. Open ""Country of residence"" dropdown
+2. Select ""India""","Test Data: """"India""""","- ""India"" is selected and displayed",
+PD_TC_058,"Validate UK Resident toggle - Set to """"Yes""""",On Personal Details page,"1. Locate ""Are you a UK resident?"" toggle
+2. Click ""Yes"" button","Toggle Value: """"Yes""""","- ""Yes"" button is selected (active class applied)
+- Toggle shows ""Yes"" as selected",
+PD_TC_059,Validate UK Resident = Yes - Conditional fields appear,After PD_TC_058,"1. Verify ""Time resided in the UK (in Months)"" field appears
+2. Verify ""Do you have a UK passport?"" field appears",N/A,"- ""Time resided in the UK (in Months)"" field is visible
+- ""Do you have a UK passport?"" field is visible
+- Both fields appear within 30 seconds",
+PD_TC_060,"Validate UK Resident toggle - Set to """"No""""","UK Resident is set to """"Yes""""","1. Click ""No"" button on UK Resident toggle","Toggle Value: """"No""""","- ""No"" button is selected
+- Toggle shows ""No"" as selected",
+PD_TC_061,Validate UK Resident = No - Conditional fields behavior,After PD_TC_060,"1. Verify ""Time resided in the UK (in Months)"" field is hidden
+2. Verify ""Do you have a UK passport?"" field is hidden
+3. Verify vulnerability question appears",N/A,"- ""Time resided in the UK (in Months)"" field does NOT exist (hidden)
+- ""Do you have a UK passport?"" field does NOT exist (hidden)
+- ""Does the applicant have a vulnerability..."" question is visible",
+PD_TC_062,"Validate UK Passport toggle - Set to """"No""""","UK Resident = """"Yes""""","1. Locate ""Do you have a UK passport?"" toggle
+2. Click ""No"" button","Toggle Value: """"No""""","- ""No"" is selected
+- Toggle shows ""No"" as active",
+PD_TC_063,Validate UK Passport = No - Profession list appears,After PD_TC_062,"1. Verify ""Do you belong to any of the profession in the below list"" field appears
+2. Verify field shows required error",N/A,"- Profession dropdown field is visible
+- Field shows error: ""This field is required.""
+- Field is marked as required",
+PD_TC_064,"Validate Profession list dropdown - Select """"None of the above""""",After PD_TC_063,"1. Open profession dropdown
+2. Select ""None of the above""","Test Data: """"None of the above""""","- ""None of the above"" is selected
+- Required error disappears
+- Value is displayed",
+PD_TC_065,"Validate Employment status - Select """"Employed""""",On Personal Details page,"1. Open ""Employment status"" dropdown
+2. Select ""Employed""","Test Data: """"Employed""""","- ""Employed"" is selected and displayed",
+PD_TC_066,Validate Linked Jurisdictions accordion - Expand,On Personal Details page,"1. Locate ""Linked Jurisdictions"" accordion header
+2. Click to expand if not already expanded
+3. Verify accordion opens",N/A,"- Accordion header is clickable
+- Accordion expands (aria-expanded=""true"")
+- Accordion content is visible",
+PD_TC_067,"Validate Linked Jurisdictions toggle - Set to """"Yes""""",Accordion is expanded,"1. Locate ""Linked Jurisdictions"" toggle within accordion
+2. Click ""Yes"" button
+3. Verify toggle is active","Toggle Value: """"Yes""""","- ""Yes"" button is clicked
+- ""Yes"" button has ""active"" class
+- Toggle shows ""Yes"" as selected",
+PD_TC_068,Validate Linked Jurisdictions = Yes - Conditional fields appear,After PD_TC_067,"1. Verify ""What jurisdiction is the applicant linked to?"" dropdown appears
+2. Verify ""Please provide details"" field appears",N/A,"- ""What jurisdiction is the applicant linked to?"" field is visible
+- ""Please provide details"" field is visible
+- Both fields appear within 30 seconds",
+PD_TC_069,"Validate Jurisdiction dropdown - Select """"India""""",After PD_TC_068,"1. Open ""What jurisdiction is the applicant linked to?"" dropdown
+2. Select ""India""","Test Data: """"India""""","- ""India"" is selected
+- Value is displayed in the field",
+PD_TC_070,Validate Please provide details field - Valid input,After PD_TC_069,"1. Enter text in ""Please provide details"" field
+2. Verify value is saved","Test Data: """"Linked to India jurisdiction for business purposes""""","- Text is accepted
+- Value is displayed in the field
+- No validation errors",
+PD_TC_071,Validate Dependants accordion - Expand,On Personal Details page,"1. Locate ""Dependants"" accordion header
+2. Click to expand
+3. Verify accordion opens",N/A,"- Accordion expands
+- Accordion content is visible",
+PD_TC_072,"Validate Dependants number input - Enter """"1""""",Accordion is expanded,"1. Locate ""Do you have any dependants"" number input field
+2. Enter ""1""
+3. Wait for dynamic field to appear","Test Data: """"1""""","- Value ""1"" is entered
+- Value is displayed in the field",
+PD_TC_073,Validate Dependants = 1 - Age Dependant 1 field appears,After PD_TC_072,"1. Wait 1 second for field to appear
+2. Verify ""Age Dependant 1"" field is visible",N/A,"- ""Age Dependant 1"" field appears
+- Field is visible within 30 seconds",
+PD_TC_074,"Validate Age Dependant 1 - Enter age """"30""""",After PD_TC_073,"1. Enter ""30"" in ""Age Dependant 1"" field
+2. Verify value is accepted","Test Data: """"30""""","- Value ""30"" is accepted
+- Value is displayed in the field",
+PD_TC_075,"Validate Dependants - Enter """"0"""" (NEGATIVE)",Accordion is expanded,"1. Enter ""0"" in dependants field
+2. Verify behavior","Test Data: """"0""""",- System either accepts 0 or shows validation error based on business rules,
+PD_TC_076,Validate Dependants - Enter negative number (NEGATIVE),Accordion is expanded,"1. Try to enter negative number: ""-1""
+2. Verify validation","Test Data: """"-1""""",#NAME?,
+PD_TC_077,Validate Current Address accordion - Expand,On Personal Details page,"1. Locate ""Current Address"" accordion header
+2. Click to expand
+3. Verify accordion opens",N/A,"- Accordion expands
+- Accordion content is visible",
+PD_TC_078,Validate Current Address - Postcode field (Required),Accordion is expanded,"1. Locate ""Postcode"" field
+2. Enter postcode
+3. Verify value is accepted","Test Data: """"SW1A 1AA""""","- Postcode ""SW1A 1AA"" is entered
+- Value is displayed in the field
+- Postcode search icon is visible",
+PD_TC_079,Validate Current Address - Address line 1 (Required),After PD_TC_078,"1. Locate ""Address line 1"" field
+2. Enter address
+3. Verify value","Test Data: """"123 Main Street""""","- Address ""123 Main Street"" is entered
+- Value is displayed",
+PD_TC_080,Validate Current Address - Address line 2 (Optional),After PD_TC_079,"1. Locate ""Address line 2"" field
+2. Enter address
+3. Verify value","Test Data: """"Apartment 4B""""","- Address ""Apartment 4B"" is entered
+- Value is displayed",
+PD_TC_081,Validate Current Address - Address line 3 (Optional),After PD_TC_080,"1. Locate ""Address line 3"" field
+2. Enter address
+3. Verify value","Test Data: """"Building A""""","- Address ""Building A"" is entered
+- Value is displayed",
+PD_TC_082,Validate Current Address - City field,After PD_TC_081,"1. Locate ""City"" field
+2. Enter city name
+3. Verify value","Test Data: """"London""""","- City ""London"" is entered
+- Value is displayed",
+PD_TC_083,Validate Current Address - Country dropdown (Required),After PD_TC_082,"1. Locate ""Country"" dropdown
+2. Open dropdown
+3. Select ""United Kingdom""","Test Data: """"United Kingdom""""","- ""United Kingdom"" is selected
+- Selected value is displayed in the field",
+PD_TC_084,Validate Current Address - Date moved to address (Required),After PD_TC_083,"1. Locate ""Date moved to address"" field
+2. Enter date: ""01/01/2024""
+3. Verify value","Test Data: """"01/01/2024""""","- Date ""01/01/2024"" is entered
+- Value is displayed
+- Date is less than 3 years ago",
+PD_TC_085,Validate Current Address - Date < 3 years triggers Previous Address 1,After PD_TC_084,"1. Wait 1 second after entering date
+2. Verify ""Previous Address 1"" accordion appears",N/A,"- ""Previous Address 1"" accordion appears on the page
+- Accordion is visible",
+PD_TC_086,Validate Current Address - Required fields empty (NEGATIVE),Accordion is expanded,"1. Leave required fields (Postcode, Address line 1, Country, Date) empty
+2. Try to save
+3. Verify validation",N/A,"- Validation errors appear for required fields
+- Form cannot be saved",
+PD_TC_087,Validate Previous Address 1 accordion - Expand,Previous Address 1 appears,"1. Locate ""Previous Address 1"" accordion
+2. Click to expand if not already expanded
+3. Verify accordion opens",N/A,"- Accordion expands
+- Accordion content is visible",
+PD_TC_088,Validate Previous Address 1 - Postcode (Required),Accordion is expanded,"1. Enter postcode in Previous Address 1 section
+2. Verify value","Test Data: """"SW1A 1AA""""",#NAME?,
+PD_TC_089,Validate Previous Address 1 - Address line 1 (Required),After PD_TC_088,"1. Enter address line 1
+2. Verify value","Test Data: """"456 Previous Street""""",#NAME?,
+PD_TC_090,Validate Previous Address 1 - Address line 2 (Optional),After PD_TC_089,"1. Enter address line 2
+2. Verify value","Test Data: """"Suite 2A""""",#NAME?,
+PD_TC_091,Validate Previous Address 1 - Address line 3 (Optional),After PD_TC_090,"1. Enter address line 3
+2. Verify value","Test Data: """"Building B""""",#NAME?,
+PD_TC_092,Validate Previous Address 1 - City,After PD_TC_091,"1. Enter city
+2. Verify value","Test Data: """"London""""",#NAME?,
+PD_TC_093,Validate Previous Address 1 - Country dropdown (Required),After PD_TC_092,"1. Open Country dropdown in Previous Address 1
+2. Select ""United Kingdom""","Test Data: """"United Kingdom""""","- ""United Kingdom"" is selected
+- Value is displayed",
+PD_TC_094,Validate Previous Address 1 - Date moved to address (Required),After PD_TC_093,"1. Enter date: ""13/09/2023""
+2. Verify value
+3. Wait for Previous Address 2 to appear","Test Data: """"13/09/2023""""","- Date ""13/09/2023"" is entered
+- Value is displayed
+- Date is less than 3 years from Previous Address 1 date",
+PD_TC_095,Validate Previous Address 1 - Date triggers Previous Address 2,After PD_TC_094,"1. Wait 1 second after entering date
+2. Verify ""Previous Address 2"" accordion appears and opens automatically",N/A,"- ""Previous Address 2"" accordion appears
+- Accordion is automatically expanded (aria-expanded=""true"")
+- Accordion content is visible",
+PD_TC_096,Validate Previous Address 1 - Who owned this property (Required),After PD_TC_095,"1. Locate ""Who owned this property ?"" field
+2. Enter ""Self""
+3. Verify value","Test Data: """"Self""""","- Value ""Self"" is entered
+- Value is displayed in the field",
+PD_TC_097,Validate Previous Address 1 - Required fields empty (NEGATIVE),Accordion is expanded,"1. Leave required fields empty
+2. Verify validation",N/A,#NAME?,
+PD_TC_098,Validate Previous Address 2 accordion - Auto-expanded,Previous Address 2 appears,"1. Verify ""Previous Address 2"" accordion is automatically expanded
+2. Verify content is visible",N/A,"- Accordion is expanded (aria-expanded=""true"")
+- Accordion content is visible",
+PD_TC_099,Validate Previous Address 2 - Postcode (Required),Accordion is expanded,"1. Enter postcode
+2. Verify value","Test Data: """"SW1A 1AA""""",#NAME?,
+PD_TC_100,Validate Previous Address 2 - Address line 1 (Required),After PD_TC_099,"1. Enter address line 1
+2. Verify value","Test Data: """"789 Old Street""""",#NAME?,
+PD_TC_101,Validate Previous Address 2 - Address line 2 (Optional),After PD_TC_100,"1. Enter address line 2
+2. Verify value","Test Data: """"Unit 5C""""",#NAME?,
+PD_TC_102,Validate Previous Address 2 - Address line 3 (Optional),After PD_TC_101,"1. Enter address line 3
+2. Verify value","Test Data: """"Block C""""",#NAME?,
+PD_TC_103,Validate Previous Address 2 - City,After PD_TC_102,"1. Enter city
+2. Verify value","Test Data: """"Manchester""""",#NAME?,
+PD_TC_104,Validate Previous Address 2 - Country dropdown (Required),After PD_TC_103,"1. Open Country dropdown
+2. Select ""United Kingdom""","Test Data: """"United Kingdom""""","- ""United Kingdom"" is selected and displayed",
+PD_TC_105,Validate Previous Address 2 - Date moved to address (Required),After PD_TC_104,"1. Enter date: ""01/01/2024""
+2. Verify value","Test Data: """"01/01/2024""""",#NAME?,
+PD_TC_106,Validate Previous Address 2 - Who owned this property (Required),After PD_TC_105,"1. Enter ""Rented"" in ""Who owned this property ?"" field
+2. Verify value","Test Data: """"Rented""""","- Value ""Rented"" is entered and displayed",
+PD_TC_107,Validate Residential status dropdown - Select option,On Personal Details page,"1. Locate ""Residential status"" dropdown
+2. Open dropdown
+3. Select ""Owner with mortgage / Purchase plan""","Test Data: """"Owner with mortgage / Purchase plan""""","- Option is selected
+- Selected value is displayed in the field",
+PD_TC_108,Validate Correspondence address toggle - Verify buttons exist,On Personal Details page,"1. Locate ""Is this your correspondence address?"" toggle
+2. Verify both ""Yes"" and ""No"" buttons exist",N/A,"- Toggle has 2 buttons (Yes and No)
+- Both buttons are visible",
+PD_TC_109,"Validate Correspondence address toggle - Set to """"No""""",Toggle is visible,"1. Click ""No"" button on correspondence address toggle
+2. Verify toggle is active","Toggle Value: """"No""""","- ""No"" button is clicked
+- ""No"" button has ""active"" class
+- Toggle shows ""No"" as selected",
+PD_TC_110,Validate Correspondence address = No - Accordion appears,After PD_TC_109,"1. Wait 0.5 seconds
+2. Verify ""Correspondence Address"" accordion appears
+3. Verify accordion is automatically expanded",N/A,"- ""Correspondence Address"" accordion appears
+- Accordion is expanded (aria-expanded=""true"")
+- Accordion content is visible",
+PD_TC_111,Validate Correspondence Address - Postcode (Required),Accordion is expanded,"1. Enter postcode in Correspondence Address section
+2. Verify value","Test Data: """"SW1A 1AA""""",#NAME?,
+PD_TC_112,Validate Correspondence Address - Address line 1 (Required),After PD_TC_111,"1. Enter address line 1
+2. Verify value","Test Data: """"123 Correspondence Street""""",#NAME?,
+PD_TC_113,Validate Correspondence Address - Address line 2 (Optional),After PD_TC_112,"1. Enter address line 2
+2. Verify value","Test Data: """"Suite 5A""""",#NAME?,
+PD_TC_114,Validate Correspondence Address - Address line 3 (Optional),After PD_TC_113,"1. Enter address line 3
+2. Verify value","Test Data: """"Building C""""",#NAME?,
+PD_TC_115,Validate Correspondence Address - City (Optional),After PD_TC_114,"1. Enter city
+2. Verify value","Test Data: """"London""""",#NAME?,
+PD_TC_116,Validate Correspondence Address - Country dropdown (Required),After PD_TC_115,"1. Open Country dropdown
+2. Select ""United Kingdom""","Test Data: """"United Kingdom""""","- ""United Kingdom"" is selected and displayed",
+PD_TC_117,"Validate Correspondence address toggle - Set to """"Yes"""" (NEGATIVE)","Toggle is set to """"No""""","1. Click ""Yes"" button
+2. Verify Correspondence Address accordion is hidden","Toggle Value: """"Yes""""","- ""Yes"" is selected
+- Correspondence Address accordion is hidden/removed",
+PD_TC_118,Validate Marketing Preferences accordion - Expand,On Personal Details page,"1. Locate ""Marketing Preferences"" accordion header
+2. Click to expand
+3. Verify accordion opens",N/A,"- Accordion expands
+- Accordion content is visible",
+PD_TC_119,"Validate Marketing Preferences - Email toggle set to """"Yes""""",Accordion is expanded,"1. Locate ""Email"" toggle within Marketing Preferences
+2. Click ""Yes"" button
+3. Verify toggle is active","Toggle Value: """"Yes""""","- ""Yes"" button is clicked
+- ""Yes"" button has ""active"" class
+- Toggle shows ""Yes"" as selected",
+PD_TC_120,"Validate Marketing Preferences - Post toggle set to """"Yes""""",After PD_TC_119,"1. Locate ""Post"" toggle
+2. Click ""Yes"" button
+3. Verify toggle is active","Toggle Value: """"Yes""""","- ""Yes"" is selected
+- Toggle shows ""Yes"" as active",
+PD_TC_121,"Validate Marketing Preferences - Telephone toggle set to """"Yes""""",After PD_TC_120,"1. Locate ""Telephone"" toggle
+2. Click ""Yes"" button
+3. Verify toggle is active","Toggle Value: """"Yes""""","- ""Yes"" is selected
+- Toggle shows ""Yes"" as active",
+PD_TC_122,"Validate Marketing Preferences - Text Message toggle set to """"Yes""""",After PD_TC_121,"1. Locate ""Text Message"" toggle
+2. Click ""Yes"" button
+3. Verify toggle is active","Toggle Value: """"Yes""""","- ""Yes"" is selected
+- Toggle shows ""Yes"" as active",
+PD_TC_123,"Validate Marketing Preferences - All toggles set to """"Yes""""",After PD_TC_122,"1. Verify all four toggles (Email, Post, Telephone, Text Message) are set to ""Yes""
+2. Verify no validation errors",N/A,"- All four toggles show ""Yes"" as active
+- No validation errors displayed
+- All required marketing preferences are set",
+PD_TC_124,"Validate Marketing Preferences - Set toggle to """"No"""" (NEGATIVE)","Toggle is set to """"Yes""""","1. Click ""No"" button on any marketing preference toggle
+2. Verify toggle changes to ""No""","Toggle Value: """"No""""","- ""No"" is selected
+- Toggle shows ""No"" as active
+- ""Yes"" is no longer active",
+PD_TC_125,Validate Marketing Preferences - Required field validation (NEGATIVE),Accordion is expanded,"1. Leave all marketing preference toggles unselected
+2. Try to save form
+3. Verify validation",N/A,"- Validation errors appear for required marketing preferences
+- Form cannot be saved",
